@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: tap2print
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/tap2print?replicaSet=rs0&directConnection=true
+      auto-index-creation: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+  endpoint:
+    health:
+      show-details: always
