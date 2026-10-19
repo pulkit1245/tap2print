@@ -1,9 +1,10 @@
 spring:
   application:
     name: tap2print
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017/tap2print?replicaSet=rs0&directConnection=true}
   data:
     mongodb:
-      uri: mongodb://localhost:27017/tap2print?replicaSet=rs0&directConnection=true
       auto-index-creation: true
 
 server:
@@ -18,3 +19,66 @@ management:
   endpoint:
     health:
       show-details: always
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-change-me-minimum-32-characters-long}
+    access-token-minutes: 15
+    refresh-token-days: 30
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  pickup:
+    secret: ${PICKUP_SECRET:dev-only-pickup-secret-change-me}
+  tracking:
+    secret: ${TRACKING_SECRET:dev-only-tracking-secret-change-me}
+  public-base-url: ${PUBLIC_BASE_URL:http://localhost:5173}
+  qr:
+    ttl-minutes: 10
+    max-uploads: 20
+  upload:
+    url-minutes: 5
+  conversion:
+    libreoffice-path: ${LIBREOFFICE_PATH:soffice}
+    timeout-seconds: 30
+    max-output-bytes: 104857600
+  download:
+    url-minutes: 2
+  storage:
+    bucket: ${S3_BUCKET:tap2print}
+    region: ${S3_REGION:us-east-1}
+    endpoint: ${S3_ENDPOINT:}
+    path-style: ${S3_PATH_STYLE:false}
+  rate-limit:
+    public:
+      ip-capacity: 120
+      ip-refill-tokens: 120
+      ip-refill-seconds: 60
+      token-capacity: 60
+      token-refill-tokens: 60
+      token-refill-seconds: 60
+      retry-after-seconds: 60
+  events:
+    heartbeat-ms: 25000
+    stream-timeout-ms: 1800000
+  retention:
+    cleanup-interval-ms: 60000
+    max-attempts: 10
+    lock-minutes: 2
+    backoff-base-seconds: 60
+    backoff-max-seconds: 3600
+    batch-size: 200
+    stuck-upload-minutes: 60
+  printing:
+    claim-lease-minutes: 5
+    max-lease-minutes: 30
+    claim-lease-reconcile-ms: 30000
+    scheduled-promoter-ms: 30000
+    scheduling-enabled: true
+    pickup-max-failures: 5
+    pickup-lock-minutes: 15
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
