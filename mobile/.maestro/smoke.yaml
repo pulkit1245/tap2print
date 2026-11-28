@@ -1,0 +1,12 @@
+appId: com.pulkit.tap2print
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Tap2Print"
+- assertVisible: "Scan shop QR"
+- tapOn: "Shopkeeper login"
+- assertVisible: "Shopkeeper login"
+- tapOn: "Register"
+- assertVisible: "Create a shopkeeper account"
+- tapOn: "Back"
+- assertVisible: "Sign in"
